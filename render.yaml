@@ -1,0 +1,21 @@
+# Blueprint de deploy do Render (free tier).
+# Um único web service: instala tudo, builda o frontend e o backend
+# serve a API (/api) + o build estático do React no mesmo domínio.
+services:
+  - type: web
+    name: cofre
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
